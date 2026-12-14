@@ -41,6 +41,7 @@ entry="$tmp/applications/folio-pdf-toolkit.desktop"
 icon="$tmp/icons/hicolor/scalable/apps/folio-pdf-toolkit.svg"
 [ -f "$entry" ] || fail "the launcher entry is missing"
 [ -f "$icon" ] || fail "the launcher icon is missing"
+grep -qx 'Name=pdf-toolkit' "$entry" || fail "the launcher entry has another name"
 grep -qF "Exec=\"$plugin/toolkit\"" "$entry" || fail "the launcher entry does not name the installed program"
 if find "$entry" "$icon" -perm /022 -print -quit | grep -q .; then
   fail "the launcher files are writable by group or others"

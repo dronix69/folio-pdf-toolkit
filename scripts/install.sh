@@ -37,4 +37,4 @@ sed "s|^Exec=folio-pdf-toolkit\$|Exec=\"$destination/toolkit\"|" \
 cp "$root/packaging/folio-pdf-toolkit.svg" "$icons/folio-pdf-toolkit.svg"
 chmod 644 "$apps/folio-pdf-toolkit.desktop" "$icons/folio-pdf-toolkit.svg"
 
-printf 'Installed in %s\nPress F5 in Folio to load it; the launcher entry is under Folio PDF Toolkit.\n' "$destination"
+printf 'Installed in %s\nPress F5 in Folio to load it; the launcher entry is under pdf-toolkit.\n' "$destination"

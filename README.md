@@ -104,8 +104,8 @@ scripts/install.sh
 
 Then press **F5** in Folio. It installs one folder, `pdf-toolkit`, among your
 plugins (`~/.local/share/folio/plugins/`), with the program inside it, plus
-the **Folio PDF Toolkit** entry in your application launcher (under F, or
-search "pdf") and its icon. `scripts/uninstall.sh` removes all of it, and
+the **pdf-toolkit** entry in your application launcher (under P, or search
+"pdf") and its icon. `scripts/uninstall.sh` removes all of it, and
 nothing else.
 
 ## Using it without Folio
