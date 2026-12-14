@@ -25,4 +25,16 @@ find "$destination" -type f -exec chmod 644 {} +
 chmod 755 "$destination/items" "$destination/launch" "$destination/toolkit.new"
 mv -f "$destination/toolkit.new" "$destination/toolkit"
 
-printf 'Installed in %s\nPress F5 in Folio to load it.\n' "$destination"
+# The launcher entry and its icon, for this user. The packaged install puts
+# the same entry in /usr/share with the program on PATH; here the entry names
+# the copy inside the plugin's folder.
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+apps="$data/applications"
+icons="$data/icons/hicolor/scalable/apps"
+mkdir -p "$apps" "$icons"
+sed "s|^Exec=folio-pdf-toolkit\$|Exec=\"$destination/toolkit\"|" \
+  "$root/packaging/folio-pdf-toolkit.desktop" > "$apps/folio-pdf-toolkit.desktop"
+cp "$root/packaging/folio-pdf-toolkit.svg" "$icons/folio-pdf-toolkit.svg"
+chmod 644 "$apps/folio-pdf-toolkit.desktop" "$icons/folio-pdf-toolkit.svg"
+
+printf 'Installed in %s\nPress F5 in Folio to load it; the launcher entry is under Folio PDF Toolkit.\n' "$destination"

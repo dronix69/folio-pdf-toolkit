@@ -36,7 +36,19 @@ printf '%s' "$answer" | jq -e '.items[0].name == "Unir PDF"' >/dev/null ||
 FOLIO_PLUGIN_DIR="$plugin" "$plugin/toolkit" --deps | jq -e '.dependencies | length == 3' \
   >/dev/null || fail "the installed program does not answer"
 
+# The launcher entry points at the installed copy and carries its icon.
+entry="$tmp/applications/folio-pdf-toolkit.desktop"
+icon="$tmp/icons/hicolor/scalable/apps/folio-pdf-toolkit.svg"
+[ -f "$entry" ] || fail "the launcher entry is missing"
+[ -f "$icon" ] || fail "the launcher icon is missing"
+grep -qF "Exec=\"$plugin/toolkit\"" "$entry" || fail "the launcher entry does not name the installed program"
+if find "$entry" "$icon" -perm /022 -print -quit | grep -q .; then
+  fail "the launcher files are writable by group or others"
+fi
+
 XDG_DATA_HOME="$tmp" "$root/scripts/uninstall.sh" >/dev/null || fail "uninstall.sh failed"
 [ ! -e "$plugin" ] || fail "uninstall left the plugin behind"
+[ ! -e "$entry" ] || fail "uninstall left the launcher entry behind"
+[ ! -e "$icon" ] || fail "uninstall left the launcher icon behind"
 
 echo "install contract: ok"

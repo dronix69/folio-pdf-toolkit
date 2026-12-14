@@ -11,4 +11,8 @@ if [ ! -d "$destination" ]; then
 fi
 
 rm -rf -- "$destination"
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+rm -f -- "$data/applications/folio-pdf-toolkit.desktop" \
+         "$data/icons/hicolor/scalable/apps/folio-pdf-toolkit.svg"
+
 printf 'Removed %s\nPress F5 in Folio.\n' "$destination"

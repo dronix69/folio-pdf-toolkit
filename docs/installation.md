@@ -57,8 +57,12 @@ This writes one folder:
 └── i18n/
 ```
 
-Every file is owned by you and writable by no one else, which Folio checks
-before it runs anything. Press **F5** in Folio afterwards. The script replaces
+It also writes `~/.local/share/applications/folio-pdf-toolkit.desktop` (its
+`Exec` names the copy inside the plugin's folder) and the icon in
+`~/.local/share/icons/hicolor/scalable/apps/`, so **Folio PDF Toolkit** shows
+up in the application menu. Every file is owned by you and writable by no one
+else, which Folio checks before it runs anything. Press **F5** in Folio
+afterwards. The script replaces
 a running binary by renaming a copy over it, so a window that is already open
 doesn't block the update; it keeps running the old one until you close it.
 
@@ -105,7 +109,7 @@ Debian and Ubuntu.
 ## Uninstall
 
 ```sh
-scripts/uninstall.sh                    # the user install
+scripts/uninstall.sh                    # the user install, launcher entry included
 sudo rm -rf /usr/share/folio/plugins/pdf-toolkit   # a package's plugin folder
 ```
 
