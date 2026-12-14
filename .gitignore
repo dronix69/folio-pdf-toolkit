@@ -1,0 +1,9 @@
+build/
+.cache/
+compile_commands.json
+*.user
+
+# makepkg, when run inside packaging/arch
+packaging/arch/src/
+packaging/arch/pkg/
+*.pkg.tar.zst

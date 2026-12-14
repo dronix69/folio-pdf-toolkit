@@ -1,0 +1,8 @@
+{
+  "folio": 1,
+  "poll": { "command": ["./items"], "every": 120 },
+  "actions": [
+    { "id": "toolkit", "label": "PDF Toolkit", "types": ["application/pdf", "image/*"],
+      "files": true, "to": "items", "detach": true, "command": ["./launch"] }
+  ]
+}

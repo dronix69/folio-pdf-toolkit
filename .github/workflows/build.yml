@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel cmake qt6-base qt6-declarative qt6-svg qt6-webengine \
+            qpdf ghostscript jq desktop-file-utils
+
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc)"
+
+      - name: Test (headless)
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Validate the desktop entry and the shell scripts
+        run: |
+          desktop-file-validate packaging/folio-pdf-toolkit.desktop
+          sh -n plugin/items
+          sh -n plugin/launch
+          bash -n bin/build bin/test scripts/install.sh scripts/uninstall.sh

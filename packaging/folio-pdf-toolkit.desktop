@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Folio PDF Toolkit
+Name[es]=Folio PDF Toolkit
+Comment=Advanced PDF management tools for Folio
+Comment[es]=Herramientas avanzadas para gestionar PDF desde Folio
+Exec=folio-pdf-toolkit
+Icon=folio-pdf-toolkit
+Terminal=false
+Categories=Office;
+StartupNotify=true
+StartupWMClass=folio-pdf-toolkit
+Keywords=PDF;merge;split;compress;extract;images;Unir;Dividir;Comprimir;Extraer;

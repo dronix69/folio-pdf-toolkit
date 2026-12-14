@@ -1,0 +1,16 @@
+#!/bin/sh
+# The PDF section's rows. The toolkit prints them, translated into the
+# language Folio is showing; Folio reads this output as the plugin's items
+# and the actions that work right now.
+here=${FOLIO_PLUGIN_DIR:-$(cd "$(dirname "$0")" && pwd)}
+
+if [ -x "$here/toolkit" ]; then
+  exec "$here/toolkit" --items
+fi
+if bin=$(command -v folio-pdf-toolkit); then
+  exec "$bin" --items
+fi
+
+# Without the app there is nothing to offer. An empty list is a valid answer,
+# so Folio keeps running and shows no section until it is installed.
+printf '{"items": []}\n'

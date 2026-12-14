@@ -1,0 +1,35 @@
+# Maintainer: dronix69 <dronix69@users.noreply.github.com>
+pkgname=folio-pdf-toolkit
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Advanced PDF management tools for Folio"
+arch=('x86_64')
+url="https://github.com/dronix69/folio-pdf-toolkit"
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-webengine')
+optdepends=(
+  'qpdf: merge, split and extract pages'
+  'ghostscript: compress, and repair damaged or owner-locked documents'
+  'img2pdf: lossless pictures to PDF (without it, the built-in writer is used)'
+  'folio: the file manager whose plugin this package installs'
+)
+makedepends=('cmake' 'gcc')
+checkdepends=('qpdf' 'ghostscript' 'jq')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cmake -S "$pkgname-$pkgver" -B build \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=ON
+  cmake --build build -j"$(nproc)"
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

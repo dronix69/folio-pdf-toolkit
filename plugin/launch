@@ -1,0 +1,39 @@
+#!/bin/sh
+# Opens the toolkit with the chosen tool and the files that were selected.
+# A plugin's action passes the tool as its first argument; the submenu of
+# tools passes it in FOLIO_TARGET, with the files as the arguments.
+if [ -n "${FOLIO_TARGET:-}" ]; then
+  tool=$FOLIO_TARGET
+else
+  tool=${1:-}
+  [ -n "$tool" ] || exit 1
+  shift
+fi
+
+# A short record of what a launch was given: the tool and how many files,
+# never their names. It answers "did Folio send the files?" without a debugger.
+state=${XDG_STATE_HOME:-$HOME/.local/state}/folio-pdf-toolkit
+if mkdir -p "$state" 2>/dev/null; then
+  log="$state/launch.log"
+  [ -f "$log" ] && [ "$(wc -l < "$log" 2>/dev/null || echo 0)" -gt 200 ] && : > "$log"
+  printf '%s tool=%s files=%s target=%s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" \
+    "$tool" "$#" "${FOLIO_TARGET:-}" >> "$log" 2>/dev/null || true
+fi
+
+here=${FOLIO_PLUGIN_DIR:-$(cd "$(dirname "$0")" && pwd)}
+if [ -x "$here/toolkit" ]; then
+  bin=$here/toolkit
+elif bin=$(command -v folio-pdf-toolkit); then
+  :
+else
+  printf '{"error": "PDF Toolkit isn'"'"'t installed."}\n'
+  exit 1
+fi
+
+# A session of its own: Folio ends a command's process group when the
+# command exits, and a window someone is using has to outlive that.
+if command -v setsid >/dev/null 2>&1; then
+  setsid --fork "$bin" --tool "$tool" "$@" >/dev/null 2>&1
+else
+  exec "$bin" --tool "$tool" "$@"
+fi
