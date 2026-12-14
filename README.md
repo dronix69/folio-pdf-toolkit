@@ -68,10 +68,12 @@ you start; install `img2pdf` to keep the pictures exactly as they are.
 
 ```sh
 bin/build     # cmake + make into build/
-bin/test      # the three suites: interface, plugin contract, operations
+bin/test      # the four suites: interface, plugin contract, installer, operations
 ```
 
-The operation tests generate their own PDFs and pictures, and cover merging,
+The installer test runs `scripts/install.sh` into a throwaway folder and
+checks the files, the permissions Folio demands, the poll and uninstall. The
+operation tests generate their own PDFs and pictures, and cover merging,
 splitting, extracting in a chosen order, compressing, pictures (including A4
 orientation), protected and damaged files, names that already exist, originals
 left untouched, temporary folders left behind, cancellation, page previews,

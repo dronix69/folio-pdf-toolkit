@@ -139,6 +139,9 @@ if(BUILD_TESTING)
     COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/tests/plugin_contract.sh"
             "$<TARGET_FILE:folio-pdf-toolkit>"
             "${CMAKE_CURRENT_SOURCE_DIR}/plugin")
+  add_test(NAME install_contract
+    COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/tests/install_contract.sh"
+            "${CMAKE_CURRENT_SOURCE_DIR}")
 
   qt_add_executable(processing_tests
     tests/processing_tests.cpp

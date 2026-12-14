@@ -32,8 +32,9 @@ First release.
   plugins, no root) and system-wide installation through CMake.
 - Arch packaging (`packaging/arch/PKGBUILD`), desktop entry and icon.
 - Tests: catalogs and interface, plugin contract against Folio's documented
-  interface, and 21 processing tests that generate their own PDFs and
-  pictures, including one run driven through the real window.
+  interface, the user installer (files, permissions, poll, uninstall), and 21
+  processing tests that generate their own PDFs and pictures, including one
+  run driven through the real window.
 - GitHub Actions workflow building and testing in an Arch container.
 
 ### Known limitations

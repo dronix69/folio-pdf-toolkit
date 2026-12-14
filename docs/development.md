@@ -37,7 +37,7 @@ bin/build
 bin/test
 ```
 
-Three suites:
+Four suites:
 
 1. **`toolkit_tests`** (Qt Test, headless) — the catalogs have the same keys,
    `es-MX` falls back to `es`, dependencies are reported honestly, the plugin's
@@ -47,7 +47,11 @@ Three suites:
    ones Folio accepts, `items` and `launch` are executable, the payload answers
    valid JSON within 1 MB with and without the program, `FOLIO_LANGUAGE`
    changes the rows' names, and no action names Split.
-3. **`processing_tests`** (Qt Test, offscreen) — page and range parsing,
+3. **`install_contract.sh`** — runs `scripts/install.sh` into a temporary
+   `XDG_DATA_HOME`, checks that Folio would accept the installed folder's
+   permissions, that the installed poll answers in the Folio language, that
+   the installed program runs, and that `uninstall.sh` removes it all.
+4. **`processing_tests`** (Qt Test, offscreen) — page and range parsing,
    argument lists (including paths with spaces and the Ghostscript safety
    flags), real PDFs and pictures, every operation end to end, protected and
    damaged documents, an existing name, originals untouched, no temporary
@@ -76,7 +80,7 @@ PDF_TOOLKIT_WINDOW=729x814 PDF_TOOLKIT_SCREENSHOT=$PWD/docs/narrow.png \
 ```
 
 `bin/test` is what CI runs (`.github/workflows/build.yml`, an Arch container):
-build, the three suites, `desktop-file-validate` and a syntax check of the
+build, the four suites, `desktop-file-validate` and a syntax check of the
 shell scripts.
 
 ## Adding a tool

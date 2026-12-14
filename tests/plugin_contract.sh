@@ -16,10 +16,9 @@ fail() {
 jq -e . "$plugin/manifest.json" >/dev/null || fail "manifest.json is not JSON"
 jq -e '.folio == 1' "$plugin/manifest.json" >/dev/null || fail "the manifest is not for interface 1"
 
-# Folio skips a plugin whose folder or files are writable by group or others.
-if find "$plugin" -perm /022 -print -quit | grep -q .; then
-  fail "the plugin is writable by group or others"
-fi
+# Folio skips a plugin whose files are writable by group or others. Git does
+# not carry those bits (a checkout's umask decides them), so that rule is
+# checked on what the installer lays down; see tests/install_contract.sh.
 
 # Action ids are unique, and each action says what Folio needs to run it.
 plain=$(jq '[.actions[].id] | length' "$plugin/manifest.json")
