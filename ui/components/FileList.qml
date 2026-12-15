@@ -37,10 +37,10 @@ Item {
             color: Qt.rgba(1, 1, 1, 0.04)
             border.width: 1
             border.color: Qt.rgba(1, 1, 1, 0.06)
-            opacity: dragArea.drag.active ? 0.65 : 1
-            z: dragArea.drag.active ? 10 : 0
+            opacity: dragArea.dragging ? 0.65 : 1
+            z: dragArea.dragging ? 10 : 0
 
-            Drag.active: dragArea.drag.active
+            Drag.active: dragArea.dragging
             Drag.source: row
             Drag.hotSpot.x: width / 2
             Drag.hotSpot.y: height / 2
@@ -124,14 +124,33 @@ Item {
 
             MouseArea {
                 id: dragArea
+                property bool dragging: false
+                property real pressX: 0
+                property real pressY: 0
+
                 anchors.fill: parent
                 anchors.rightMargin: 170
                 enabled: list.reorder
-                drag.target: row
-                drag.axis: Drag.YAxis
                 cursorShape: Qt.OpenHandCursor
-                onPressed: cursorShape = Qt.ClosedHandCursor
-                onReleased: cursorShape = Qt.OpenHandCursor
+                onPressed: {
+                    pressX = mouse.x
+                    pressY = mouse.y
+                    cursorShape = Qt.ClosedHandCursor
+                }
+                onPositionChanged: {
+                    if (pressed && !dragging
+                            && (Math.abs(mouse.x - pressX) > 8
+                                || Math.abs(mouse.y - pressY) > 8))
+                        dragging = true
+                }
+                onReleased: {
+                    dragging = false
+                    cursorShape = Qt.OpenHandCursor
+                }
+                onCanceled: {
+                    dragging = false
+                    cursorShape = Qt.OpenHandCursor
+                }
             }
         }
     }
