@@ -1,5 +1,7 @@
 # Folio PDF Toolkit
 
+**Language:** [English](README.md) | [Español](README.es.md)
+
 Advanced PDF tools for [Folio](https://github.com/dronix69/folio), Omarchy's file
 manager: merge, split, compress, extract pages and turn pictures into a PDF,
 from the right-click menu or from a window of its own.
