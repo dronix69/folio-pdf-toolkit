@@ -43,7 +43,6 @@ installed run in Folio, the Arch package, the launcher entry and CI.
 
 Still to come — and not pretended otherwise:
 
-- drag and drop to reorder (the ↑ and ↓ buttons work);
 - a Debian package (`scripts/install.sh` and CMake install work there).
 
 ![Extracting pages, with previews](docs/extract.png)

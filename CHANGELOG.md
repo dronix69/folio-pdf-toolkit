@@ -39,7 +39,8 @@ First release.
 
 ### Known limitations
 
-- Reordering is done with the ↑ and ↓ buttons; drag and drop is not there yet.
+- Reordering is available by dragging files, with the ↑ and ↓ buttons as a
+  keyboard-friendly alternative.
 - Only English and Spanish.
 - Encrypted documents that need a user password can only be refused, not
   unlocked.

@@ -12,6 +12,7 @@ Item {
     signal removeRequested(int index)
     signal upRequested(int index)
     signal downRequested(int index)
+    signal dropRequested(string path, int index)
 
     implicitHeight: Math.min(view.contentHeight, 280)
 
@@ -36,6 +37,23 @@ Item {
             color: Qt.rgba(1, 1, 1, 0.04)
             border.width: 1
             border.color: Qt.rgba(1, 1, 1, 0.06)
+            opacity: dragArea.drag.active ? 0.65 : 1
+            z: dragArea.drag.active ? 10 : 0
+
+            Drag.active: dragArea.drag.active
+            Drag.source: row
+            Drag.hotSpot.x: width / 2
+            Drag.hotSpot.y: height / 2
+
+            DropArea {
+                anchors.fill: parent
+                enabled: list.reorder
+
+                onDropped: function(drop) {
+                    if (drop.source && drop.source !== row)
+                        list.dropRequested(drop.source.modelData, row.index)
+                }
+            }
 
             RowLayout {
                 anchors.fill: parent
@@ -83,6 +101,7 @@ Item {
 
                 SmallButton {
                     text: "↑"
+                    z: 2
                     visible: list.reorder
                     enabled: list.reorder && row.index > 0
                     onClicked: list.upRequested(row.index)
@@ -90,6 +109,7 @@ Item {
 
                 SmallButton {
                     text: "↓"
+                    z: 2
                     visible: list.reorder
                     enabled: list.reorder && row.index < list.files.length - 1
                     onClicked: list.downRequested(row.index)
@@ -97,8 +117,20 @@ Item {
 
                 SmallButton {
                     text: "×"
+                    z: 2
                     onClicked: list.removeRequested(row.index)
                 }
+            }
+
+            MouseArea {
+                id: dragArea
+                anchors.fill: parent
+                enabled: list.reorder
+                drag.target: row
+                drag.axis: Drag.YAxis
+                cursorShape: Qt.OpenHandCursor
+                onPressed: cursorShape = Qt.ClosedHandCursor
+                onReleased: cursorShape = Qt.OpenHandCursor
             }
         }
     }

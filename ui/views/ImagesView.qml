@@ -62,6 +62,16 @@ Item {
         files = list;
     }
 
+    function moveTo(path, target) {
+        const source = files.indexOf(path);
+        if (source < 0 || source === target)
+            return;
+        const list = files.slice();
+        const moved = list.splice(source, 1)[0];
+        list.splice(Math.min(target, list.length), 0, moved);
+        files = list;
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 24
@@ -116,6 +126,7 @@ Item {
                     onRemoveRequested: view.removeAt(index)
                     onUpRequested: view.move(index, -1)
                     onDownRequested: view.move(index, 1)
+                    onDropRequested: view.moveTo(path, index)
                 }
 
                 RowLayout {
