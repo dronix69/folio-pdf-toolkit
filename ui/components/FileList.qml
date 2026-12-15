@@ -125,6 +125,7 @@ Item {
             MouseArea {
                 id: dragArea
                 anchors.fill: parent
+                anchors.rightMargin: 170
                 enabled: list.reorder
                 drag.target: row
                 drag.axis: Drag.YAxis
