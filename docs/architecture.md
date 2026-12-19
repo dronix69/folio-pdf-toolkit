@@ -130,6 +130,5 @@ Tailscale).
 | 2 | Project, manifest, shims, window, translations, dependency check, theme. |
 | 3 | The five operations with progress, cancellation, validation and tests — **done**. |
 | 4 | Page previews and the installed run in Folio — **done**. |
-| 5 | Arch package, launcher entry, CI, refreshed screenshots and changelog — **done**; a Debian package is still to come. |
-| Next | Debian package. |
-| Later | Rotate, delete, reorder pages, PDF → images, watermarks, passwords, metadata. |
+| 5 | Arch and Debian packages, launcher entry, CI, refreshed screenshots and changelog — **done**. |
+| Next | The next group of tools: rotate, delete, reorder pages, PDF → images, watermarks, passwords, metadata. |

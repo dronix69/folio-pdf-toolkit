@@ -12,12 +12,22 @@ sudo pacman -S --needed qpdf ghostscript img2pdf
 sudo pacman -S --needed qt6-base qt6-declarative qt6-svg cmake gcc
 ```
 
-**Debian / Ubuntu**
+**Debian / Ubuntu (Qt 6.5 or newer, e.g. Debian 13 or Ubuntu 24.10+)**
+
+The Debian package builds from the source root:
 
 ```sh
-sudo apt install qpdf ghostscript img2pdf
-sudo apt install qt6-base-dev qt6-declarative-dev libqt6svg6-dev cmake g++
+sudo apt install build-essential debhelper cmake \
+  qt6-base-dev qt6-declarative-dev libqt6svg6-dev qt6-pdf-dev \
+  qpdf ghostscript img2pdf jq desktop-file-utils
+dpkg-buildpackage -us -uc -b
+sudo apt install ../folio-pdf-toolkit_0.1.0-1_amd64.deb
 ```
+
+`dpkg-buildpackage -b` runs the four test suites during the build, and the
+package installs the same files as the Arch and CMake installs. qpdf,
+Ghostscript and img2pdf are in `Recommends`; install them with
+`apt install folio-pdf-toolkit` or skip them with `--no-install-recommends`.
 
 Check what this machine has:
 
@@ -102,9 +112,8 @@ sudo cmake --install build
 | `folio-pdf-toolkit.svg` | `/usr/share/icons/hicolor/scalable/apps/` |
 | `manifest.json`, `items`, `launch`, `icons/`, `i18n/` | `/usr/share/folio/plugins/pdf-toolkit/` |
 
-Everything belongs to `root` and is writable by nobody else. There is no
-Debian package yet; `scripts/install.sh` and this CMake install both work on
-Debian and Ubuntu.
+Everything belongs to `root` and is writable by nobody else. The Debian
+package uses this same layout.
 
 ## Uninstall
 

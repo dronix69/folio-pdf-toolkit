@@ -31,3 +31,25 @@ jobs:
           sh -n plugin/items
           sh -n plugin/launch
           bash -n bin/build bin/test scripts/install.sh scripts/uninstall.sh
+
+  debian:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential debhelper cmake \
+            qt6-base-dev qt6-declarative-dev libqt6svg6-dev qt6-pdf-dev \
+            qpdf ghostscript img2pdf jq desktop-file-utils lintian
+
+      - name: Build the Debian package
+        run: dpkg-buildpackage -us -uc -b
+
+      - name: Check the Debian package
+        run: |
+          lintian --fail-on error ../folio-pdf-toolkit_*.deb
+          tests/debian_package.sh ../folio-pdf-toolkit_*.deb

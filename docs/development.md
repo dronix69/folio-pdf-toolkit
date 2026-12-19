@@ -79,9 +79,11 @@ PDF_TOOLKIT_WINDOW=729x814 PDF_TOOLKIT_SCREENSHOT=$PWD/docs/narrow.png \
 ./build/folio-pdf-toolkit --tool compress a.pdf
 ```
 
-`bin/test` is what CI runs (`.github/workflows/build.yml`, an Arch container):
+`bin/test` is what CI runs on Arch (`.github/workflows/build.yml`):
 build, the four suites, `desktop-file-validate` and a syntax check of the
-shell scripts.
+shell scripts. A second job builds the Debian package in a Debian 13
+container, runs `lintian` with errors fatal and checks the `.deb` contract
+with `tests/debian_package.sh`.
 
 ## Adding a tool
 

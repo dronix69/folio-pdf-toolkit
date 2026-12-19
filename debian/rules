@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# The test suite runs the one-user installer, which looks for the program in
+# the checkout's build/ directory. Keep the CMake build there during the
+# package build so the same suites run unmodified on Debian.
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure --buildsystem=cmake --builddirectory=build
+
+override_dh_auto_build:
+	dh_auto_build --buildsystem=cmake --builddirectory=build
+
+override_dh_auto_test:
+	dh_auto_test --buildsystem=cmake --builddirectory=build
+
+override_dh_auto_install:
+	dh_auto_install --buildsystem=cmake --builddirectory=build
+
+override_dh_auto_clean:
+	dh_auto_clean --buildsystem=cmake --builddirectory=build || true
+	rm -rf build

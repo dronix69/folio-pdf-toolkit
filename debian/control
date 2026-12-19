@@ -1,0 +1,43 @@
+Source: folio-pdf-toolkit
+Section: utils
+Priority: optional
+Maintainer: dronix69 <dronix69@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ libqt6svg6-dev,
+ qt6-pdf-dev,
+ desktop-file-utils <!nocheck>,
+ ghostscript <!nocheck>,
+ jq <!nocheck>,
+ qpdf <!nocheck>,
+Standards-Version: 4.7.2
+Homepage: https://github.com/dronix69/folio-pdf-toolkit
+Rules-Requires-Root: no
+
+Package: folio-pdf-toolkit
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+ qml6-module-qtquick,
+ qml6-module-qtquick-dialogs,
+ qml6-module-qtquick-layouts,
+Recommends:
+ ghostscript,
+ img2pdf,
+ qpdf,
+Suggests:
+ folio,
+Description: advanced PDF tools for Folio
+ Merge, split, compress, extract pages and turn images into PDF documents
+ from the right-click menu of the Folio file manager or from a window of its
+ own.
+ .
+ Everything runs locally. Documents are never uploaded, originals are never
+ modified or replaced, and results are validated before they are offered.
+ .
+ qpdf, Ghostscript and img2pdf are optional: missing programs only disable
+ the tools that need them, and the window explains how to install them.

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Debian package (`debian/`): installs the binary, Folio plugin, launcher
+  entry and icon from `dpkg-buildpackage -us -uc -b`, with qpdf, Ghostscript
+  and img2pdf recommended as optional runtime programs.
+- Debian 13 job in CI that builds the package, runs the test suites,
+  validates it with `lintian` and checks its contents with
+  `tests/debian_package.sh`.
+
 ## 0.1.0 — 2026-12-14
 
 First release.

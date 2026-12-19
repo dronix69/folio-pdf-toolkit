@@ -7,3 +7,16 @@ compile_commands.json
 packaging/arch/src/
 packaging/arch/pkg/
 *.pkg.tar.zst
+
+# dpkg-buildpackage
+debian/.debhelper/
+debian/build/
+debian/debhelper-build-stamp
+debian/files
+debian/*.debhelper.log
+debian/*.substvars
+debian/folio-pdf-toolkit/
+debian/tmp/
+*.deb
+*.buildinfo
+*.changes

@@ -41,11 +41,10 @@ refused with a message saying so.
 
 Stages 1 to 5 of the plan in [docs/architecture.md](docs/architecture.md) are
 done: the interface, the plugin, the five operations, page previews, the
-installed run in Folio, the Arch package, the launcher entry and CI.
+installed run in Folio, the Arch and Debian packages, the launcher entry and
+CI.
 
-Still to come — and not pretended otherwise:
-
-- a Debian package (`scripts/install.sh` and CMake install work there).
+The next tools are listed in [docs/architecture.md](docs/architecture.md).
 
 ![Extracting pages, with previews](docs/extract.png)
 
@@ -94,6 +93,23 @@ This installs the program in `/usr/bin`, the plugin in
 `/usr/share/folio/plugins/pdf-toolkit`, and the **Folio PDF Toolkit** entry
 with its icon in your application launcher. qpdf, Ghostscript and img2pdf
 stay optional (`optdepends`): install the ones you need.
+
+### Debian / Ubuntu (Qt 6.5 or newer, e.g. Debian 13 or Ubuntu 24.10+)
+
+From the source checkout:
+
+```sh
+sudo apt install build-essential debhelper cmake \
+  qt6-base-dev qt6-declarative-dev libqt6svg6-dev qt6-pdf-dev \
+  qpdf ghostscript img2pdf jq desktop-file-utils
+dpkg-buildpackage -us -uc -b
+sudo apt install ../folio-pdf-toolkit_0.1.0-1_amd64.deb
+```
+
+This installs the program in `/usr/bin`, the plugin in
+`/usr/share/folio/plugins/pdf-toolkit` and the **pdf-toolkit** entry with its
+icon in your application launcher. qpdf, Ghostscript and img2pdf are
+recommended optional dependencies; the remaining tools work without them.
 
 ### Any distribution, for one user
 

@@ -40,12 +40,11 @@ con un mensaje.
 ## Estado
 
 La versión 0.1.0 incluye la interfaz, el plugin de Folio, las cinco
-operaciones, las vistas previas, la integración con Folio, el paquete para
-Arch, la entrada del lanzador y CI.
+operaciones, las vistas previas, la integración con Folio, los paquetes para
+Arch y Debian, la entrada del lanzador y CI.
 
-Pendiente:
-
-- Paquete Debian (`scripts/install.sh` y CMake funcionan en Debian/Ubuntu).
+Las siguientes herramientas están planificadas en
+[docs/architecture.md](docs/architecture.md).
 
 ![Extraer páginas](docs/extract.png)
 
@@ -88,6 +87,23 @@ Instala el programa en `/usr/bin`, el plugin en
 `/usr/share/folio/plugins/pdf-toolkit` y la entrada **pdf-toolkit** con su
 icono en el menú de aplicaciones. qpdf, Ghostscript e img2pdf son
 dependencias opcionales.
+
+### Debian / Ubuntu (Qt 6.5 o superior, p. ej. Debian 13 o Ubuntu 24.10+)
+
+Desde el checkout del proyecto:
+
+```sh
+sudo apt install build-essential debhelper cmake \
+  qt6-base-dev qt6-declarative-dev libqt6svg6-dev qt6-pdf-dev \
+  qpdf ghostscript img2pdf jq desktop-file-utils
+dpkg-buildpackage -us -uc -b
+sudo apt install ../folio-pdf-toolkit_0.1.0-1_amd64.deb
+```
+
+Instala el programa en `/usr/bin`, el plugin en
+`/usr/share/folio/plugins/pdf-toolkit` y la entrada **pdf-toolkit** con su
+icono. `qpdf`, Ghostscript e `img2pdf` se recomiendan como dependencias
+opcionales; el resto de herramientas funciona aunque falten.
 
 ### Instalación para un usuario
 
