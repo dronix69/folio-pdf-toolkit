@@ -39,9 +39,10 @@ con un mensaje.
 
 ## Estado
 
-La versión 0.1.0 incluye la interfaz, el plugin de Folio, las cinco
-operaciones, las vistas previas, la integración con Folio, los paquetes para
-Arch y Debian, la entrada del lanzador y CI.
+La versión 0.2.0 incluye la interfaz, el plugin de Folio, las cinco
+operaciones, las vistas previas, la integración con Folio, la reordenación
+arrastrando archivos, los paquetes para Arch y Debian, la entrada del
+lanzador y CI.
 
 Las siguientes herramientas están planificadas en
 [docs/architecture.md](docs/architecture.md).
@@ -90,14 +91,14 @@ dependencias opcionales.
 
 ### Debian / Ubuntu (Qt 6.5 o superior, p. ej. Debian 13 o Ubuntu 24.10+)
 
-Desde el checkout del proyecto:
+El `.deb` se adjunta en cada [release](https://github.com/dronix69/folio-pdf-toolkit/releases), o puede compilarse desde el checkout del proyecto:
 
 ```sh
 sudo apt install build-essential debhelper cmake \
   qt6-base-dev qt6-declarative-dev libqt6svg6-dev qt6-pdf-dev \
   qpdf ghostscript img2pdf jq desktop-file-utils
 dpkg-buildpackage -us -uc -b
-sudo apt install ../folio-pdf-toolkit_0.1.0-1_amd64.deb
+sudo apt install ../folio-pdf-toolkit_0.2.0-1_amd64.deb
 ```
 
 Instala el programa en `/usr/bin`, el plugin en

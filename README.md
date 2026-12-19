@@ -96,14 +96,14 @@ stay optional (`optdepends`): install the ones you need.
 
 ### Debian / Ubuntu (Qt 6.5 or newer, e.g. Debian 13 or Ubuntu 24.10+)
 
-From the source checkout:
+The `.deb` is attached to the latest [release](https://github.com/dronix69/folio-pdf-toolkit/releases), or it can be built from the source checkout:
 
 ```sh
 sudo apt install build-essential debhelper cmake \
   qt6-base-dev qt6-declarative-dev libqt6svg6-dev qt6-pdf-dev \
   qpdf ghostscript img2pdf jq desktop-file-utils
 dpkg-buildpackage -us -uc -b
-sudo apt install ../folio-pdf-toolkit_0.1.0-1_amd64.deb
+sudo apt install ../folio-pdf-toolkit_0.2.0-1_amd64.deb
 ```
 
 This installs the program in `/usr/bin`, the plugin in

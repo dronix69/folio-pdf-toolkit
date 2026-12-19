@@ -14,14 +14,15 @@ sudo pacman -S --needed qt6-base qt6-declarative qt6-svg cmake gcc
 
 **Debian / Ubuntu (Qt 6.5 or newer, e.g. Debian 13 or Ubuntu 24.10+)**
 
-The Debian package builds from the source root:
+The `.deb` is attached to every GitHub Release, or it can be built from
+the source root:
 
 ```sh
 sudo apt install build-essential debhelper cmake \
   qt6-base-dev qt6-declarative-dev libqt6svg6-dev qt6-pdf-dev \
   qpdf ghostscript img2pdf jq desktop-file-utils
 dpkg-buildpackage -us -uc -b
-sudo apt install ../folio-pdf-toolkit_0.1.0-1_amd64.deb
+sudo apt install ../folio-pdf-toolkit_0.2.0-1_amd64.deb
 ```
 
 `dpkg-buildpackage -b` runs the four test suites during the build, and the

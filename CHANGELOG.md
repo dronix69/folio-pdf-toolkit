@@ -1,15 +1,23 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-19
 
 ### Added
 
+- Drag and drop to reorder files in Merge PDFs and Images to PDF, with the
+  ↑ and ↓ buttons kept as a keyboard-friendly alternative.
 - Debian package (`debian/`): installs the binary, Folio plugin, launcher
   entry and icon from `dpkg-buildpackage -us -uc -b`, with qpdf, Ghostscript
   and img2pdf recommended as optional runtime programs.
 - Debian 13 job in CI that builds the package, runs the test suites,
   validates it with `lintian` and checks its contents with
   `tests/debian_package.sh`.
+- `README.es.md`, and the `.deb` is attached to every GitHub Release.
+
+### Fixed
+
+- File rows no longer overlap while dragging, and the reorder buttons remain
+  clickable beside the drag area.
 
 ## 0.1.0 — 2026-12-14
 
@@ -50,8 +58,7 @@ First release.
 
 ### Known limitations
 
-- Reordering is available by dragging files, with the ↑ and ↓ buttons as a
-  keyboard-friendly alternative.
+- Reordering is done with the ↑ and ↓ buttons; drag and drop is not there yet.
 - Only English and Spanish.
 - Encrypted documents that need a user password can only be refused, not
   unlocked.

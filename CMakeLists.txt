@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(folio-pdf-toolkit VERSION 0.1.0 LANGUAGES CXX)
+project(folio-pdf-toolkit VERSION 0.2.0 LANGUAGES CXX)
 
 # Like Folio: a build that names no prefix is meant for /usr, where the
 # package puts the binary and the plugin.

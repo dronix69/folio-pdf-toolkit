@@ -1,6 +1,6 @@
 # Maintainer: dronix69 <dronix69@users.noreply.github.com>
 pkgname=folio-pdf-toolkit
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Advanced PDF management tools for Folio"
 arch=('x86_64')

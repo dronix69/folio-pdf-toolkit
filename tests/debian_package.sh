@@ -16,7 +16,7 @@ root="$tmp/root"
 dpkg-deb -x "$deb" "$root"
 
 [ "$(dpkg-deb -f "$deb" Package)" = folio-pdf-toolkit ] || fail "wrong package name"
-[ "$(dpkg-deb -f "$deb" Version)" = 0.1.0-1 ] || fail "wrong version"
+[ "$(dpkg-deb -f "$deb" Version)" = 0.2.0-1 ] || fail "wrong version"
 
 depends=$(dpkg-deb -f "$deb" Depends)
 for dep in libqt6core6 libqt6pdf6 libqt6svg6 \
@@ -44,7 +44,7 @@ if find "$plugin" -perm /022 -print -quit | grep -q .; then
   fail "the plugin is writable by group or others"
 fi
 
-[ "$("$binary" --version)" = "folio-pdf-toolkit 0.1.0" ] || fail "the program does not run"
+[ "$("$binary" --version)" = "folio-pdf-toolkit 0.2.0" ] || fail "the program does not run"
 answer=$(FOLIO_PLUGIN_DIR="$plugin" FOLIO_LANGUAGE=es-MX \
          PATH="$root/usr/bin:$PATH" "$plugin/items")
 printf '%s' "$answer" | jq -e '.items | length == 5' >/dev/null || fail "the plugin poll fails"

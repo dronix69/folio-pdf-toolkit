@@ -83,7 +83,10 @@ PDF_TOOLKIT_WINDOW=729x814 PDF_TOOLKIT_SCREENSHOT=$PWD/docs/narrow.png \
 build, the four suites, `desktop-file-validate` and a syntax check of the
 shell scripts. A second job builds the Debian package in a Debian 13
 container, runs `lintian` with errors fatal and checks the `.deb` contract
-with `tests/debian_package.sh`.
+with `tests/debian_package.sh`. On a published release,
+`.github/workflows/release-deb.yml` builds the `.deb` for the tag and attaches
+it (with `.buildinfo` and `.changes`) to that release; it can also be run by
+hand with a tag.
 
 ## Adding a tool
 

@@ -137,7 +137,7 @@ int main(int argc, char *argv[]) {
         return 0;
     }
     if (options.version) {
-        std::fprintf(stdout, "folio-pdf-toolkit 0.1.0\n");
+        std::fprintf(stdout, "folio-pdf-toolkit 0.2.0\n");
         return 0;
     }
 
@@ -165,7 +165,7 @@ int main(int argc, char *argv[]) {
     QCoreApplication::setApplicationName(QStringLiteral("folio-pdf-toolkit"));
     QCoreApplication::setOrganizationName(QStringLiteral("folio-pdf-toolkit"));
     QGuiApplication::setApplicationDisplayName(QStringLiteral("Folio PDF Toolkit"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("0.2.0"));
     QGuiApplication::setDesktopFileName(QStringLiteral("folio-pdf-toolkit"));
     app.setWindowIcon(QIcon(QStringLiteral(":/folio-pdf-toolkit.svg")));
 
